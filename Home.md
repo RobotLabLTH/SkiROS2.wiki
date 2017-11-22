@@ -18,5 +18,7 @@ Task planning and scheduling relies upon the constant monitoring of some relevan
 
 SkiROS provides a set of interfaces to extend the knowledge base and apply reasoning algorithms to ground the symbols to real-world features.
 
-## Tutorials
-* [[Install|install]] 
+# Tutorials
+* [[Installation|install]] 
+* [[Test installation|test_installation]] 
+* [[Development|devel]] 
