@@ -1,5 +1,5 @@
 
-This tutorial explains how to create a primitive/skill from scratch using the default scalable workspace.
+This tutorial explains how to create a primitive/skill from scratch using the default ROS workspace.
 In the first part, we are creating a new skill package in the workspace and setting up the required files.
 In the second part, we develop a simple primitive/skill.
 The last part is concerned with integrating the developed primitive/skill into the system or testing it stand-alone.
@@ -7,21 +7,21 @@ The last part is concerned with integrating the developed primitive/skill into t
 # Part 1: Setting up the workspace
 
 First, we have to navigate to the base directory for your skill.
-This can be any folder in your catkin workspace, in our case, we we use the skill folder in the scalable workspace.
+This can be any folder in your catkin workspace, in our case, we we use the skill folder in the ROS workspace.
 
 ```sh
 roscd
 cd ../src/skills
 ```
 
-Here, we create a new catkin package (`scalable_skills_sandbox`) that will contain all our newly developed skills.
+Here, we create a new catkin package (`skills_sandbox`) that will contain all our newly developed skills.
 The package requires the following dependencies:
    * build dependencies: `rospy`, `skiros2_msg`
    * runtime dependencies: `rospy`, `skiros2_msgs`, `skiros2_common`, `skiros2_resource`, `skiros2_skill`
 
 You can create the catkin package by running:
 ```sh
-catkin_create_pkg scalable_skills_sandbox rospy skiros2_msgs
+catkin_create_pkg skills_sandbox rospy skiros2_msgs
 ```
 
 After creating the package, you need to add the runtime dependencies in the `package.xml` file.
@@ -29,9 +29,9 @@ Stripped down, the file should look similar to this:
 ```xml
 ?xml version="1.0"?>
 <package format="2">
-  <name>scalable_skills_sandbox</name>
+  <name>skills_sandbox</name>
   <version>0.0.0</version>
-  <description>The scalable_skills_sandbox package</description>
+  <description>The skills_sandbox package</description>
   <maintainer email="noname@todo.todo">noname</maintainer>
   <license>TODO</license>
 
@@ -52,7 +52,7 @@ Furthermore, we have to enable the python setup in the `CMakefile` by uncommenti
 Stripped down, the file should look similar to this:
 ```cmake
 cmake_minimum_required(VERSION 2.8.3)
-project(scalable_skills_sandbox)
+project(skills_sandbox)
 
 find_package(catkin REQUIRED COMPONENTS rospy skiros2_msgs)
 catkin_python_setup()
