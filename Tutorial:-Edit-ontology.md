@@ -12,9 +12,6 @@ The ontologies are encoded in one or more `.owl` files., defining which data, co
 * Click on `Direct Imports` at the bottom -> select from file -> navigate to `skiros2/owl` folder and select `skiros.owl`
 * If asked to resolve missing imports (e.g. RParts.owl) navigate in the folder `skiros2/owl/IEEE-1872-2015` and select the corresponding files
 
-### Edit SCALABLE ontology
-The working ontology for the SCALABLE project is contained in `scalable_launch/owl/scalable.owl`. SCALABLE partners can edit or extend this one in place of skiros.owl.
-
 ## Load ontology in world model
 To load new ontologies in the world model, user needs to specify a folder with the parameter `workspace_dir` in the world model launch file. (see `skiros2/launch/world_model_server.launch`):
 ```  
