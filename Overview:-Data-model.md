@@ -6,7 +6,6 @@ The ontology can be easily modified and extended to the user's need, e.g. to def
 For a better introduction to ontologies we suggest to follow the tutorials in [link](
 https://protegewiki.stanford.edu/wiki/Main_Page).
 
-### SCALABLE ontology
 The ontologies can be layered, so that the base ones define very abstract and general concepts, meanwhile the top ones define very precise concepts, related to a specific domain. 
 
 The SkiROS ontology is based on the Standard IEEE Std 1872™-2015 [link](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=7084073).
@@ -14,11 +13,7 @@ The Standard IEEE Std 1872™-2015 is a core ontology that specifies the main, m
 
 The SkiROS ontology extends the IEEE standard with a data model for the pick and place domain.
 
-The SCALABLE ontology will extend the SkiROS ontology with concepts for the SCALABLE use-cases.
-
-The base SkiROS ontology is located at (https://github.com/ScalABLE40/skiros2/tree/master/skiros2/owl), while the SCALABLE ontology is at (https://github.com/ScalABLE40/scalable_launch/tree/master/owl).
-
-To see how to visualize and modify an ontology or create a new one, follow the tutorial [Edit ontology](https://github.com/ScalABLE40/skiros2/wiki/Edit-ontology). 
+To see how to visualize and modify an ontology or create a new one, follow the tutorial [Edit ontology]. 
 
 ## World model
 
