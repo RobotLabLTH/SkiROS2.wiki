@@ -163,7 +163,7 @@ class test_skill(SkillBase):
 Or, an equivalent implementation with shorter syntax:
 
 ```python
-from skiros2_skill.core.skill import SkillBase, Selector, State
+from skiros2_skill.core.skill import SkillBase, Selector, Serial, State
 from descriptions import TestSkill
 
 class test_skill(SkillBase):
@@ -171,6 +171,7 @@ class test_skill(SkillBase):
         self.setDescription(TestSkill(), self.__class__.__name__)
 
     def expand(self, skill):
+        skill.setProcessor(Serial()) #Sequential, Selector, ParallelFf, ParallelFs
         skill(
               self.skill(":TestPrimitive", ""),
               self.skill(":TestPrimitive", "", specify={"Force": 1.0})
