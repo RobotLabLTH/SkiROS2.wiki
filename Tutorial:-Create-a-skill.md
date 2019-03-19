@@ -142,7 +142,7 @@ class test_primitive(PrimitiveBase):
         return self.step("")
 ```
 
-# Part 3: Implementing skills
+# Part 3: Create a simple skill
 
 Implementation of `skills.py`:
 ```python
@@ -154,9 +154,9 @@ class test_skill(SkillBase):
         self.setDescription(TestSkill(), self.__class__.__name__)
 
     def expand(self, skill):
-        skill.addChild(self.getSkill(":TestPrimitive", ""))
+        skill.addChild(self.getSkill("TestPrimitive", ""))
         #skill.last().specifyParamDefault("Force", 0.0)
-        skill.addChild(self.getSkill(":TestPrimitive", ""))
+        skill.addChild(self.getSkill("TestPrimitive", ""))
         skill.last().specifyParamDefault("Force", 1.0)
 ```
 
@@ -173,10 +173,45 @@ class test_skill(SkillBase):
     def expand(self, skill):
         skill.setProcessor(Serial()) #Sequential, Selector, ParallelFf, ParallelFs
         skill(
-              self.skill(":TestPrimitive", ""),
-              self.skill(":TestPrimitive", "", specify={"Force": 1.0})
+              self.skill("TestPrimitive", ""),
+              self.skill("TestPrimitive", "", specify={"Force": 1.0})
         )
 ```
+
+`skill.setProcessor` set the processor used to tick the children. The processor available are Serial, Sequential, Selector, ParallelFf and ParallelFs, as presented in the [[overview | Overview#processors]] .
+
+`skill.addChild` adds a child to the skill. To add several children at once it is possible to use the syntax:
+
+```skill(self.skill(child1type, child1label), self.skill(child2type, child2label), ..., self.skill(childNtype, childNlabel))```
+
+`self.skill(type, label="", remap={}, specify={})` is a placeholder for a skill which is replaced at run-time with an available implementation. The parameters are in particular:
+* **type** (mandatory) - defines the skill type (e.g. "MoveArm") or a processor type (e.g. Sequential(), see example below)
+* **label** (optional) - defines a specific implementation label, that will be prioritized.
+* **remap** (optional) - defines parameters remappings (e.g. {"Object": "LocalizationOutput"}). This is useful when you to link the parameter value to the output generated from other skills.
+* **specify** (optional) - set the value of some parameters (e.g. {"Speed": 1.0, "Force": 0.1}). Note: when a parameter value is set in this way, it becomes static. 
+
+Now we have just seen a skill with a single layer of hierarchy, but it is possible to define a complex skill, with several layers. For example:
+
+```python
+from skiros2_skill.core.skill import SkillBase, Selector, Serial, State
+from descriptions import TestSkill
+
+class test_skill(SkillBase):
+    def createDescription(self):
+        self.setDescription(TestSkill(), self.__class__.__name__)
+
+    def expand(self, skill):
+        skill.setProcessor(ParallelFs()) #Sequential, Selector, ParallelFf, ParallelFs
+        skill(
+              self.skill("Timer", "timer", specify={"Timeout": 10.0}),
+              self.skill(Sequential())(
+                   self.skill("TestPrimitive", ""),
+                   self.skill("TestPrimitive", "", specify={"Force": 1.0})
+              )
+        )
+```
+
+In this example, the skill is composed of a timer running in parallel with 2 test primitives, executed in sequence. ParallelFs (first success) stop with success as soon as 1 skill returns success, so in this case if the sequence of test primitives is still running after 10 seconds, the test_skill still stop successfully, assuming that the timer returns Success when it reaches the Timeout.
 
 # Part 4: Skill integration
 
