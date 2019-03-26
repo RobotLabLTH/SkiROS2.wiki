@@ -21,7 +21,7 @@ Here a parameter `Pose` is defined as an Element of type _skiros:TransformationP
 
 # Access element properties
 
-Each element contains a set of properties (e.g. position, color, etc). To access an element property:
+Each element contains a set of properties (e.g. position, color, etc). A short example on how you set and retrieve element properties:
 
 ```python
 from skiros2_common.core.world_element import Element
@@ -34,7 +34,9 @@ x = pose_element.getProperty("X").value
 
 # Handling spatial properties
 
-Sometimes it is necessary to handle several properties related to a specific topic. This requires to define some methods for e.g. conversion or to reason on the data. We collect these methods into discrete reasoners. At the moment the only reasoner included in SkiROS is the spatial reasoner, handling spatial properties. This is defined in the _skiros2_std_lib_ package. The most relevant properties handled by the spatial reasoner are: Position, Orientation, FrameId, BaseFrameId and LinkedToFrameId. The spatial reasoner helps to store e.g. transformations into Elements. The use of reasoner's convertions can be accessed using the `setData` and `getData` functions. For example: 
+Sometimes it is necessary to handle several correlated properties. This requires to define some methods for e.g. conversion or to reason on the data. We collect these methods into discrete reasoners. At the moment the only reasoner included in SkiROS is the spatial reasoner, handling spatial properties. This is defined in the _skiros2_std_lib_ package. The most relevant properties handled by the spatial reasoner are: PositionX, PositionY, PositionZ, OrientationX, OrientationY, OrientationZ, OrientationW, FrameId, BaseFrameId and LinkedToFrameId. 
+
+The spatial reasoner helps to convert complex data types into the right Element property format. The use of reasoner's conversions can be accessed using the `setData` and `getData` functions, to respectively set or retrieve some properties in a specific format. For example: 
 
 ```python
     def execute(self):
@@ -42,17 +44,19 @@ Sometimes it is necessary to handle several properties related to a specific top
         ref = self.params["ReferencePose"].value
         obj.setData(":PoseStampedMsg", ref.getData(":PoseStampedMsg"))
 ```
-In this example, a skill is retrieving two Elements from its parameters and then is setting the Pose of the Object equal to the Pose of the ReferencePose. This implies retrieving and setting several properties at once. To get the whole list of datatypes handled by the spatial reasoner are:
+In this example, a skill is retrieving two Elements from its parameters and then is setting the Pose of the Object equal to the Pose of the ReferencePose, using `PoseStampedMsg` as data format. This implies retrieving and setting several properties at once. 
+The complex datatypes handled by the spatial reasoner are:
 
-* TransformMsg, geometry_msgs/Transform
-* PoseMsg, geometry_msgs/Pose
-* PoseStampedMsg, geometry_msgs/PoseStamped
-* Position
-* Orientation
-* OrientationEuler
-* Size
+* **:TransformMsg**, Transformation in format geometry_msgs/Transform
+* **:PoseMsg**, Pose in format geometry_msgs/Pose
+* **:Pose**, Pose in format list(Position, Orientation)
+* **:PoseStampedMsg**, Pose with frame id in format geometry_msgs/PoseStamped
+* **:Position**, Position in format list(x, y, z), unit: meters
+* **:Orientation**, Orientation in format list(x,y,z,w), unit: quaternion
+* **:OrientationEuler**, Orientation in format list(x, y, z), unit: degrees
+* **:Size**, Sizein format list(x, y, z), unit: meters
 
-Another example:
+Other examples on usage of spatial reasoners can be found in the _follow_pose_ tutorial in _skiros2_lib_test_. For example:
 
 ```python
 class linear_mover(PrimitiveBase):
@@ -72,4 +76,11 @@ class linear_mover(PrimitiveBase):
             return self.success("Done")
 
 ```
+This skill is increasing at each tick one component of the position of _Pose_ element, based on the defined _Direction_. After 10 ticks the skill returns success.
+
+## TF integration
+
+World model elements are seamlessly integrated into the ROS tf system: if an element has a defined pose, this is published on tf at a rate of 25hz with frame id equal to the object ID (the format is skiros:<TYPE>-<ID_NUMBER>).
+
+On the other hand, if you want an element to track a transformation published on TF, you can set the property `skiros:LinkedToFrameId` equal to the frame you want to track (e.g. base_link). The pose of the element then will be regularly updated at a rate of 25hz. 
 
