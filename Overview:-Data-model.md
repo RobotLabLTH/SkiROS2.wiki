@@ -13,7 +13,7 @@ The Standard IEEE Std 1872™-2015 is a core ontology that specifies the main, m
 
 The SkiROS ontology extends the IEEE standard with a data model for the pick and place domain.
 
-To see how to visualize and modify an ontology or create a new one, follow the tutorial [Edit ontology]. 
+To see how to visualize and modify an ontology or create a new one, follow the [[Tutorial: Edit Ontology]]. 
 
 ## World model
 
