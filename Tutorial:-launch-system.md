@@ -40,7 +40,7 @@ Where the parameters are:
 * **robot_name**, the robot model to load in the world model
 
 ## GUI launch
-The GUI is implemented as a plugin for RQT. In a launch file you can use the following code:
+The GUI is implemented as a plugin for rqt. In a launch file you can use the following code:
 ```
 <node name="skiros_gui" pkg="rqt_gui" type="rqt_gui" args="-s gui.skiros" output="screen" />
 ```
