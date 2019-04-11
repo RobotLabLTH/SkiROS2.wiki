@@ -1,7 +1,7 @@
 ### Skills
-Skills, either [[primitives | Overview: Skill model#primitive skill]] or [[compound skills | Overview: Skill model#compund skill]], are parametric operation that can be executed to modify the [[world model | Overview: Data model#world model]] (world state), bringing it from an initial state to a final state.
+Skills, either [[primitives | Overview: Skill model#primitive skill]] or [[compound skills | Overview: Skill model#compound skill]], are parametric operation that can be executed to modify the [[world model | Overview: Data model#world model]] (world state), bringing it from an initial state to a final state.
 A primitive represents the actual implementation of a atomic operation in the system.
-Compound skills can be used to model more complex behavior by combining primitives in a [[behavior tree | Overview: Task model#behavior tree]].
+Compound skills can be used to model more complex behavior by combining primitives in a [[Behavior Tree | Overview#Task model#Behavior tree]].
 
 ```python
 from skiros2_skill.core.skill import SkillDescription
