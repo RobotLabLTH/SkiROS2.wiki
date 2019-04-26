@@ -23,7 +23,9 @@ The world model represents the scene by spatially linking available elements res
 ```python
 import skiros2_world_model.ros.world_model_interface as wmi
 
-(scene, scene_id) = wmi.get_scene()
+wmi_inst = wmi.WorldModelInterface()
+
+(scene, scene_id) = wmi_inst.get_scene()
 for e in scene:
     print e.printState()
 ```
