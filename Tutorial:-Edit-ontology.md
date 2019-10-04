@@ -29,7 +29,7 @@ To create a new robot definition follow these steps:
 * In the pop-up window, click on add individual button, insert a unique name, press ok and close the pop-up window
 * Click on the robot name
 
-![AddRobotProtege](/imgs/add_robot.png)
+[[/imgs/add_robot.png]]
 *Fig. 1 Add a new robot instance*
 
 Now we created a new robot, but without any hardware. In order to add an arm, a gripper and a camera to our robot we can do the following:
@@ -43,7 +43,7 @@ Now we created a new robot, but without any hardware. In order to add an arm, a 
 * Click on object property assertions and use the relation `hasA` and then your HW id
 * Do the same for all the HW you want to include. NOTE: you can do this hierarchically, so that the gripper is attached to the arm: just select the arm individual and add an assertion with the gripper
 
-![AddHardwareProtege](http://homes.m-tech.aau.dk/francesco/skiros2_doc/Figs/AddHw.png)
+[[/imgs/add_hw.png]]
 *Fig. 2 Connect new hardware*
 
 Finally, we can modify the properties of your HW to meet your demands by adding a data property assertion. If you want to create a new property type, just navigate to the `data properties` tab and add a new one. Then you will be able to use that for your data property assertion.
