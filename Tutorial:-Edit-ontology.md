@@ -29,7 +29,7 @@ To create a new robot definition follow these steps:
 * In the pop-up window, click on add individual button, insert a unique name, press ok and close the pop-up window
 * Click on the robot name
 
-![AddRobotProtege](http://homes.m-tech.aau.dk/francesco/skiros2_doc/Figs/AddRobot2.png)
+![AddRobotProtege](imgs/add_robot.png)
 *Fig. 1 Add a new robot instance*
 
 Now we created a new robot, but without any hardware. In order to add an arm, a gripper and a camera to our robot we can do the following:
