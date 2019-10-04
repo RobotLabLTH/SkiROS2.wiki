@@ -1,6 +1,9 @@
 In this tutorial we describe the parameters necessary to launch the main SkiROS nodes. All launch files are contained in `skiros2/skiros2/launch` folder.
 
+
 ## Complete SkiROS system
+
+[[/imgs/skiros2_architecture.png | height=300px | align="center" ]]
 
 The complete SkiROS system is composed of skill manager, task manager, world model and GUI can be launched with `skiros.launch`. Parameters are:
 * **workspace_dir**, defines the workspace folder. All the ontology files (.owl) in the folder will be loaded in the world model (see [[Tutorial: Edit ontology]] for more info). The workspace is also use as folder to load and save the run-time scene.
