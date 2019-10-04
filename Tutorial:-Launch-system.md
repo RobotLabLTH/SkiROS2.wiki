@@ -1,4 +1,19 @@
-In this tutorial we explain in detail the parameters necessary to launch the main SkiROS nodes.
+In this tutorial we describe the parameters necessary to launch the main SkiROS nodes. All launch files are contained in `skiros2/skiros2/launch` folder.
+
+## Complete SkiROS system
+
+The complete SkiROS system is composed of skill manager, task manager, world model and GUI can be launched with `skiros.launch`. Parameters are:
+* **workspace_dir**, defines the workspace folder. All the ontology files (.owl) in the folder will be loaded in the world model (see [[Tutorial: Edit ontology]] for more info). The workspace is also use as folder to load and save the run-time scene.
+* **init_scene**, a scene to load at boot. The file must be in the directory specified in workspace_dir
+* **verbose**, if true more debug message will be printed
+* **reasoners_pkgs**, id of ROS packages containing reasoners for the world model. Note: loading _skiros2_std_reasoners_ is mandatory
+* **debug**, if true launches the node in the python debugger
+* **deploy**, if false, each node runs in a separate xterm
+* **libraries_list**, names of packages containing skills or primitives
+* **primitive_list**, names of primitive skills to load
+* **skill_list**, names of compound skills to load
+* **robot_ontology_prefix**, the name of the ontology defining the robot model (see [[Tutorial: Edit ontology]] for more info)
+* **robot_name**, the robot model to load in the world model
 
 ## World model launch
 The world model server can be launched with the following code:
@@ -15,7 +30,7 @@ The parameters are the following:
 * **workspace_dir**, defines the workspace folder. All the ontology files (.owl) in the folder will be loaded in the world model (see [[Tutorial: Edit ontology]] for more info). The workspace is also use as folder to load and save the run-time scene.
 * **init_scene**, a scene to load at boot. The file must be in the directory specified in workspace_dir
 * **verbose**, if true more debug message will be printed
-* **reasoners_pkgs**, id of ROS packages containing reasoners for the world model. skiros2_std_reasoners is currently a mandatory package
+* **reasoners_pkgs**, id of ROS packages containing reasoners for the world model. 
 * **debug**, if true launches the node in the python debugger
 ## Skill manager launch
 To launch the skill manager, we suggest to use the launch file included in skiros2, with the following:
@@ -34,7 +49,7 @@ Where the parameters are:
 * **verbose**, if true more debug message will be printed
 * **debug**, if true launches the node in the python debugger
 * **libraries_list**, names of packages defining skills or primitives
-* **primitive_list**, names of primitive skills to load. If a name is repeated, the primitive will be loaded multiple times. This allows to execute the same primitive in parallel
+* **primitive_list**, names of primitive skills to load. 
 * **skill_list**, names of compound skills to load
 * **robot_ontology_prefix**, the name of the ontology defining the robot model (see [[Tutorial: Edit ontology]] for more info)
 * **robot_name**, the robot model to load in the world model
