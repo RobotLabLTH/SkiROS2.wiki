@@ -1,10 +1,14 @@
-### Tutorials
-* [[Overview]]
+### Table of contents
+Overview
+* [[Overview: Terminology | Terminology]]
 * [[Overview: Data model]]
 * [[Overview: Skill model]]
+
+Tutorials
 * [[Tutorial: Edit ontology]]
 * [[Tutorial: launch system]]
 * [[Tutorial: Create a skill]]
+* [[Tutorial: User interface]]
 
 ### What is SkiROS?
 The *Skill-based platform for [ROS](http://wiki.ros.org/) V2 (SkiROS2)* is a software designed to support programming of complex coordination schemes on robots equipped with several sensing and actuation functionalities. 
