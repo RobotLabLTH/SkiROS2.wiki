@@ -8,6 +8,7 @@ Tutorials
 * [[Tutorial: Edit ontology]]
 * [[Tutorial: launch system]]
 * [[Tutorial: Create a skill]]
+* [[Tutorial: Use world knowledge in a skill]]
 * [[Tutorial: User interface]]
 
 ### What is SkiROS?
