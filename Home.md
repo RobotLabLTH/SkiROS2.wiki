@@ -1,6 +1,6 @@
 ### Table of contents
 Overview
-* [[Overview: Terminology | Terminology]]
+* [[Overview: Terminology]]
 * [[Overview: Data model]]
 * [[Overview: Skill model]]
 
