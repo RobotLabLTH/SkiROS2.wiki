@@ -1,7 +1,5 @@
 ### Skills
-Skills, either [[primitives | Overview: Skill model#primitive skill]] or [[compound skills | Overview: Skill model#compound skill]], are parametric operation that can be executed to modify the [[world model | Overview: Data model#world model]] (world state), bringing it from an initial state to a final state.
-A primitive represents the actual implementation of a atomic operation in the system.
-Compound skills can be used to model more complex behavior by combining primitives in a [[Behavior Tree | Overview#Task model#Behavior tree]].
+Skills, either [[primitives | Overview: Skill model#primitive skill]] or [[compound skills | Overview: Skill model#compound skill]], are parametric procedures that modify the [[world model | Overview: Data model#world model]]  (world state), bringing it from an initial state to a final state according to their pre- and post-conditions.
 
 ```python
 from skiros2_skill.core.skill import SkillDescription
@@ -38,10 +36,16 @@ class my_skill(SkillBase):
 
 ### Skill description
 
-The skill description defines the interface of a primitive or skill for SkiROS on a semantic level.
-The description is used to define pre- and post-[[conditions | Overview: Skill model#skill conditions]] and required or optional [[parameters | Overview: Skill model#skill parameters]].
-Each skill using this description inherits these conditions and parameters.
-The explicit skill description allows us to dynamically swap primitives or skills that change the world state in the same way without caring about the implementation details.
+The skill description defines the action performed by a skill on a semantic level.
+The description defines: 
+* **parameters**, defining input and output for the skills and also used to apply conditions
+* **pre-conditions**, conditions that must be valid when the skill starts execution
+* **hold-conditions**, conditions that must be valid while the skill executes
+* **post-conditions**, conditions that must be valid when the skill ends execution
+
+Each skill must specify a description from which inherit these conditions and parameters.
+The explicit skill description allows us to dynamically swap primitives or skills that change the world state in the same way without caring about the implementation details. 
+
 Skill descriptions have to be derived from the abstract ```SkillDescription``` class.
 
 The simplest case for a skill description neither defining parameters nor conditions:
@@ -49,12 +53,28 @@ The simplest case for a skill description neither defining parameters nor condit
 from skiros2_skill.core.skill import SkillDescription
 
 class MySkillDescription(SkillDescription):
-    pass
+    def createDescription(self):
+        pass
 ```
 
 ### Skill parameters
 
-The following code defines a new skill description without any pre- and post-condition (a similar example is contained in [skiros2_template_lib](https://github.com/ScalABLE40/skiros2_template_lib)).
+```python
+from skiros2_skill.core.skill import SkillDescription
+from skiros2_common.core.params import ParamTypes
+from skiros2_common.core.world_element import Element
+
+class MySkillDescription(SkillDescription):
+    def createDescription(self):
+        self.addParam("StaticBool",     True,                                 ParamTypes.Required)
+        self.addParam("RequiredInt",    int,                                  ParamTypes.Required)
+        self.addParam("RequiredObject", Element("skiros:TransformationPose"), ParamTypes.Required)
+        self.addParam("DefaultString",  "My default value",                   ParamTypes.Optional)
+        self.addParam("OptionalList",   list,                                 ParamTypes.Optional)
+        self.addParam("OptionalObject", Element("skiros:TransformationPose"), ParamTypes.Optional)
+```
+
+This code defines a new skill description without any pre- and post-condition (a similar example is contained in [skiros2_template_lib](https://github.com/ScalABLE40/skiros2_template_lib)).
 A skill without pre- and post-conditions can be executed, but will not be considered for planning.
 Note that parameters are propagated to the consecutive skills and can be accessed by their name.
 Changes made to parameters are always persistent during the execution of a task.
@@ -76,20 +96,6 @@ In other cases, either existing parameter values are used (optional input), spec
 Parameters are defined by using the `SkillDescription` member function `addParam`.
 The function takes three arguments: The parameter name (id), the parameter value and the parameter type.
 
-```python
-from skiros2_skill.core.skill import SkillDescription
-from skiros2_common.core.params import ParamTypes
-from skiros2_common.core.world_element import Element
-
-class MySkillDescription(SkillDescription):
-    def createDescription(self):
-        self.addParam("StaticBool",     True,                                 ParamTypes.Required)
-        self.addParam("RequiredInt",    int,                                  ParamTypes.Required)
-        self.addParam("RequiredObject", Element("skiros:TransformationPose"), ParamTypes.Required)
-        self.addParam("DefaultString",  "My default value",                   ParamTypes.Optional)
-        self.addParam("OptionalList",   list,                                 ParamTypes.Optional)
-        self.addParam("OptionalObject", Element("skiros:TransformationPose"), ParamTypes.Optional)
-```
 In this example, the skill description defines six parameters using the command `addParam`:
 1. _"StaticBool"_ is a static parameter. Every time the skill/primitive is executed, the parameter is set to `True`.
 2. _"RequiredInt"_ is a required parameter of type `int`. You have to make sure it is set before the primitive/skill is executed.
@@ -104,11 +110,13 @@ value = self.params["<paramName>"].value
 self.params["<paramName>"].value = new_value
 ```
 
-
 ### Skill conditions
-Conditions come in two flavors: On the one hand, there are precondition that are used to evaluate if a primitive/skill should/can be executed. If any precondition is not met, the primitive/skill returns a failure. The failure status can be used in conjunction with [[Processors | Overview#processors]] to model more complex behavior.
-On the other hand, there are post conditions that specify the target state after primitive/skill execution.
-Both pre- and post-conditions are used to plan tasks.
+A condition can be used as:
+* **pre condition**, to evaluate if a skill should/can be executed. If any precondition is not met, the skill returns a failure. The failure status can be used in conjunction with [[Processors | Overview: Processors]] to model more complex behavior.
+* **hold condition**, to verify if a running skill can continue to be executed. They are similar to pre-conditions, but they are checked at every tick, rather than only on start.
+* **post condition**, to specify the target state after primitive/skill execution. They are ignored during execution.
+
+All conditions are used to plan tasks. 
 
 Condition are defined in the module `skiros2_common.core.conditions`.
 Here, usually only 4 conditions are required to define skill descriptions:
@@ -164,21 +172,22 @@ Primitives have to be derived from the abstract base class `PrimitiveBase` and s
 The following code defines a new primitive implementation of `MySkillDescription`:
 
 ```python
+from skiros2_skill.core.skill import SkillDescription
 from skiros2_common.core.primitive import PrimitiveBase
+
+class MyPrimitive(SkillDescription):
+    def createDescription(self):
+        self.addParam("Boolean", False, ParamTypes.Required)
 
 class my_primitive(PrimitiveBase):
     def createDescription(self):
         """Set the primitive type"""
-        self.setDescription(MySkillDescription())
+        self.setDescription(MyPrimitive())
 
     def onInit(self):
         """Called once when loading the primitive. If return False, the primitive is not loaded"""
         return True
 
-    def onReset(self):
-        """Re-initialize the primitive"""
-        pass
-        
     def onPreempt(self):
         """ Called when skill is requested to stop. """
         pass
@@ -199,6 +208,8 @@ The functions `createDescription` and `execute` are mandatory and have to be imp
 The `execute` function is called several times during the skill execution (on average at 25hz) and allow the skill to sync its parameters with other skills.
 Therefore, `execute` has to return the current progress status (running, succeeded, failed) of the primitive by returning the value created by one of the member functions `step(msg)`, `success(msg)` or `fail(msg, code)`.
 
+**Note**: execute must return as fast as possible and _never_ execute blocking tasks.
+
 This behavior gives rise to two ways of implementing primitives:
 On the one hand, algorithms can be implemented directly in the `execute` function.
 This is mostly useful for iterative algorithms that do not require a lot of processing time.
@@ -210,35 +221,52 @@ This allows us to define primitives that require more time for execution or the 
 
 Compound skill are used to design more complex behavior based on multiple skill primitives.
 A compound skill defines a tree structure where its children are either primitives or compound skills themselves, thereby defining a tree structure (hence: behavior tree).
-By default, the tree is traversed and executed sequentially from left to right.
-In order to change this behavior, several [[Processors | Overview#processors]]
- are available that change the order of traversal.
-
 
 The following code defines a new compound implementation of `MySkillDescription`:
 
 ```python
-from skiros2_skill.core.skill import SkillBase
+from skiros2_skill.core.skill import SkillDescription, SkillBase, Sequential
+
+class MySkill(SkillDescription):
+    def createDescription(self):
+        pass
+
 class my_skill(SkillBase):
-    """
-    Tree is:
-    ----->:Skill (->)
-    ------->:MyPrimitive
-    """
     def createDescription(self):
         self.setDescription(MySkillDescription())
         
     def expand(self, skill):
-        primitive = self.getSkill(":MyPrimitive", "")
-        primitive.specifyParamDefault("Boolean", True)
-        skill.addChild(primitive)
+        skill.setProcessor(Sequential())
+        skill(
+            self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True}),
+        )
 ```
-The `createDescription` has the same functionality has seen for primitive skills, while all the other functions are replaced by the `expand`. In the expand function the user can specify how the compound skill decomposed into a behavior tree. The `setProcessor` specifies the order of execution. `addChild` adds a new child to the skill. `last` returns the last child of the skill. An equivalent and more compact syntax is:
+The `createDescription` has the same functionality has seen for primitive skills, while all the other functions are replaced by the `expand`. 
 
+In the expand function the user can specify how the compound skill decomposed into a behavior tree. 
+
+By default, the tree uses the Serial processor, traversing and executing sequentially from left to right. The `setProcessor` changes the default processor, in this case with the Sequential. Find [[here | Overview: Processors]] a complete description of processors and their behavior.  
+
+The skill () operator allows to set the skill children. 
+
+`self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True})` returns a link to a skill of using the description `MyPrimitive` and `my_primitive` implementation. If the implementation is not specified `my_primitive` (left instead as an empty string "") a random implementation will be used. Finally the `specify` accepts a dictionary that will be used to specify the skill parameters.
+
+The skill function can be used to instantiate an helper processor skill, e.g. `self.skill(Sequential())`. This is used to create nested lists, for example:
 
 ```python
+from skiros2_skill.core.skill import SkillDescription, SkillBase, Sequential, ParallelFf
+
+class my_skill(SkillBase):
+    def createDescription(self):
+        self.setDescription(MySkillDescription())
+
     def expand(self, skill):
+        skill.setProcessor(Sequential())
         skill(
-              self.skill(":MyPrimitive", "", specify={"Boolean"=True})
+            self.skill(ParallelFf())(
+                self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True}),
+                self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True}),
+            )
+            self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True}),
         )
 ```
