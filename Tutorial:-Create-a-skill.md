@@ -1,10 +1,12 @@
+Before following this tutorial you have gone through the [[skill model overview | Overview: Skill model]].
 
-This tutorial explains how to create a primitive/skill from scratch using the default ROS workspace.
-In the first part, we are creating a new skill package in the workspace and setting up the required files.
-In the second part, we develop a simple primitive/skill.
-The last part is concerned with integrating the developed primitive/skill into the system or testing it stand-alone.
+This tutorial explains how to create a skill from scratch using the default ROS workspace.
 
-# Part 1: Setting up the workspace
+In the first part, we are creating a new skill package in the workspace and setting up the required files.  
+In the second part, we develop a simple skill.  
+The last part is concerned with integrating the developed skill into the system or testing it stand-alone.  
+
+# Part 1: Package configuration
 
 First, we have to navigate to the base directory for your skill.
 This can be any folder in your catkin workspace, in our case, we we use the skill folder in the ROS workspace.
@@ -94,9 +96,7 @@ touch skills.py
 Do not forget to add `test_skill` to the packages in the setup file.
 
 
-
 # Part 2: Implementing primitives
-
 
 Implementation of `descriptions.py`:
 ```python
@@ -112,7 +112,6 @@ class TestSkill(SkillDescription):
     def createDescription(self):
         pass
 ```
-
 
 Implementation of `primitives.py`:
 ```python
@@ -141,27 +140,11 @@ class test_primitive(PrimitiveBase):
             return self.success("Done")
         return self.step("")
 ```
+This example skill just initializes an internal state index in the onStart, that is increased at every tick in the execute function. After the index reaches 10, the skill returns success, otherwise returns step (running).
 
 # Part 3: Create a simple skill
 
 Implementation of `skills.py`:
-```python
-from skiros2_skill.core.skill import SkillBase, Selector, State
-from descriptions import TestSkill
-
-class test_skill(SkillBase):
-    def createDescription(self):
-        self.setDescription(TestSkill(), self.__class__.__name__)
-
-    def expand(self, skill):
-        skill.addChild(self.getSkill("TestPrimitive", ""))
-        #skill.last().specifyParamDefault("Force", 0.0)
-        skill.addChild(self.getSkill("TestPrimitive", ""))
-        skill.last().specifyParamDefault("Force", 1.0)
-```
-
-Or, an equivalent implementation with shorter syntax:
-
 ```python
 from skiros2_skill.core.skill import SkillBase, Selector, Serial, State
 from descriptions import TestSkill
@@ -171,24 +154,21 @@ class test_skill(SkillBase):
         self.setDescription(TestSkill(), self.__class__.__name__)
 
     def expand(self, skill):
-        skill.setProcessor(Serial()) #Sequential, Selector, ParallelFf, ParallelFs
+        skill.setProcessor(Serial()) #SerialStar, Selector, ParallelFf, ParallelFs
         skill(
               self.skill("TestPrimitive", ""),
               self.skill("TestPrimitive", "", specify={"Force": 1.0})
         )
 ```
 
-`skill.setProcessor` set the processor used to tick the children. The processor available are Serial, Sequential, Selector, ParallelFf and ParallelFs, as presented in the [[overview | Overview#processors]] .
-
-`skill.addChild` adds a child to the skill. To add several children at once it is possible to use the syntax:
-
-```skill(self.skill(child1type, child1label), self.skill(child2type, child2label), ..., self.skill(childNtype, childNlabel))```
+`skill.setProcessor` set the processor used to tick the children. Find all available processor [[here | Overview: Processors]].
 
 `self.skill(type, label="", remap={}, specify={})` is a placeholder for a skill which is replaced at run-time with an available implementation. The parameters are in particular:
-* **type** (mandatory) - defines the skill type (e.g. "MoveArm") or a processor type (e.g. Sequential(), see example below)
-* **label** (optional) - defines a specific implementation label, that will be prioritized.
-* **remap** (optional) - defines parameters remappings (e.g. {"Object": "LocalizationOutput"}). This is useful when you to link the parameter value to the output generated from other skills.
-* **specify** (optional) - set the value of some parameters (e.g. {"Speed": 1.0, "Force": 0.1}). Note: when a parameter value is set in this way, it becomes static. 
+
+* `type` (mandatory) - defines the skill type (e.g. "MoveArm") or a processor type (e.g. SerialStar(), see example below)
+* `label` (optional) - defines a specific implementation label, that will be prioritized.
+* `remap` (optional) - defines parameters remappings (e.g. {"Object": "LocalizationOutput"}). This is useful when you to link the parameter value to the output generated from other skills.
+* `specify` (optional) - set the value of some parameters (e.g. {"Speed": 1.0, "Force": 0.1}). Note: when a parameter value is set in this way, it becomes static.
 
 Now we have just seen a skill with a single layer of hierarchy, but it is possible to define a complex skill, with several layers. For example:
 
@@ -201,10 +181,10 @@ class test_skill(SkillBase):
         self.setDescription(TestSkill(), self.__class__.__name__)
 
     def expand(self, skill):
-        skill.setProcessor(ParallelFs()) #Sequential, Selector, ParallelFf, ParallelFs
+        skill.setProcessor(ParallelFs()) #SerialStar, Selector, ParallelFf, ParallelFs
         skill(
               self.skill("Timer", "timer", specify={"Timeout": 10.0}),
-              self.skill(Sequential())(
+              self.skill(SerialStar())(
                    self.skill("TestPrimitive", ""),
                    self.skill("TestPrimitive", "", specify={"Force": 1.0})
               )
