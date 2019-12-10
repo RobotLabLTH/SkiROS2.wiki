@@ -9,7 +9,7 @@ As introduced in the data model overview, the world model is a graph where nodes
 An Element can be included as skill parameter. Lets take as example the _follow_pose_ tutorial in _skiros2_lib_test_:
 
 ```python
-class PoseMover(SkillDescription):
+class PoseHandler(SkillDescription):
     def createDescription(self):
         #=======Params=========
         self.addParam("Pose", Element("skiros:TransformationPose"), ParamTypes.Required)
@@ -17,20 +17,60 @@ class PoseMover(SkillDescription):
 
 ```
 
-Here a parameter `Pose` is defined as an Element of type _skiros:TransformationPose_. The type is important as it defines which Elements are accepted in input. The most general type is _sumo:Object_, that allows to parameterize the parameter with any element in the world model. Using more specific types constraints more the selection. The hierarchy of types is described in the SkiROS ontology, for more details on which types are available and how to add new ones have a look at the ontology tutorial. 
+Here a parameter `Pose` is defined as an Element of type _skiros:TransformationPose_. The type is important as it defines which Elements are accepted in input. The most general type is _sumo:Object_, that allows to parameterize the parameter with any element in the world model. Using more specific types constraints more the selection. The hierarchy of types is described in the SkiROS ontology, for more details refer to the [[data model overview | Overview: Data model]].
 
 # Access element properties
 
-Each element contains a set of properties (e.g. position, color, etc). A short example on how you set and retrieve element properties:
+Each element contains a set of properties (e.g. position, orientation, size, etc). A short example of a skill that sets an element property:
 
 ```python
 from skiros2_common.core.world_element import Element
 
-pose_element = Element("skiros:TransformationPose")
-pose_element.setProperty("X", 10.0)
-x = pose_element.getProperty("X").value
+class linear_mover(PrimitiveBase):
+    def createDescription(self):
+        self.setDescription(PoseHandler(), self.__class__.__name__)
+
+    def execute(self):
+        pose_element = self.params["Pose"].value
+        pose_element.setProperty("X", 10.0)
+        x = pose_element.getProperty("X").value
+        self.params["Pose"].value = pose_element
+        return self.success("Set property X to {}.".format(x))
+```
+**NOTE**: the element is automatically synchronized with the world model server in the background. For more advanced interaction the world model interface is available.
+
+# World model server interface
+
+Skills contain an instance of the world model interface that can be accessed using `self.wmi`.
+
+## Individuals, template and scene elements
+
+An individual is an instance of a class in the ontology. We subdivide individuals into template and scene elements. A template element is an ontology individual that is not instantiated in the scene. 
+
+```python
+    def execute(self):
+        individuals = self.wmi.get_individuals()
+        return self.success(individuals)
 ```
 
+The command `get_individuals` retrieves the names of all the individuals of a particular class, both template and scene elements. The following code transforms the names into Element classes:
+
+```python
+    def execute(self):
+        individuals = self.wmi.get_individuals()
+        s = []
+        for e in individuals:
+            if self.wmi.is_scene_element(e):
+                s.append(self.wmi.get_element(e))
+            else:
+                s.append(self.wmi.get_template_element(e))
+        return self.success("{}".format(s))
+```
+`is_scene_element` verify if the name refers to an instance or a template, `get_element` and `get_template_element` return the Element class for respectively scene and template elements.
+
+## Access element relations
+
+A relation binds the element to other elements in the scene or template elements. They are always expressed as a triple (subject -  predicate - object). A short example of a skill how you set and retrieve element relations:
 
 # Handling spatial properties
 
@@ -61,7 +101,7 @@ Other examples on usage of spatial reasoners can be found in the _follow_pose_ t
 ```python
 class linear_mover(PrimitiveBase):
     def createDescription(self):
-        self.setDescription(PoseMover(), self.__class__.__name__)
+        self.setDescription(PoseHandler(), self.__class__.__name__)
 
     def execute(self):
         pose = self.params["Pose"].value
