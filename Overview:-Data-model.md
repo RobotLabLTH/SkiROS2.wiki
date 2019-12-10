@@ -30,7 +30,7 @@ for e in scene:
     print e.printState()
 ```
 
-
+Note: skills already come with an instantiated interface, see [[Tutorial: Use world knowledge in a skill]] for how to communicate with the world model in a skill.
 
 ## Elements
 
