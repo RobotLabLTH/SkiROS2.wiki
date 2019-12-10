@@ -225,7 +225,7 @@ A compound skill defines a tree structure where its children are either primitiv
 The following code defines a new compound implementation of `MySkillDescription`:
 
 ```python
-from skiros2_skill.core.skill import SkillDescription, SkillBase, Sequential
+from skiros2_skill.core.skill import SkillDescription, SkillBase, SerialStar
 
 class MySkill(SkillDescription):
     def createDescription(self):
@@ -236,7 +236,7 @@ class my_skill(SkillBase):
         self.setDescription(MySkillDescription())
         
     def expand(self, skill):
-        skill.setProcessor(Sequential())
+        skill.setProcessor(SerialStar())
         skill(
             self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True}),
         )
@@ -245,28 +245,17 @@ The `createDescription` has the same functionality has seen for primitive skills
 
 In the expand function the user can specify how the compound skill decomposed into a behavior tree. 
 
-By default, the tree uses the Serial processor, traversing and executing sequentially from left to right. The `setProcessor` changes the default processor, in this case with the Sequential. Find [[here | Overview: Processors]] a complete description of processors and their behavior.  
+By default, the tree uses the Serial processor, traversing and executing sequentially from left to right. The `setProcessor` changes the default processor, in this case with the SerialStar. Find [[here | Overview: Processors]] a complete description of processors and their behavior.  
 
-The skill () operator allows to set the skill children. 
-
-`self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True})` returns a link to a skill of using the description `MyPrimitive` and `my_primitive` implementation. If the implementation is not specified `my_primitive` (left instead as an empty string "") a random implementation will be used. Finally the `specify` accepts a dictionary that will be used to specify the skill parameters.
-
-The skill function can be used to instantiate an helper processor skill, e.g. `self.skill(Sequential())`. This is used to create nested lists, for example:
+The skill () operator allows to set the skill children. To add several children at once it is possible to use the syntax:
 
 ```python
-from skiros2_skill.core.skill import SkillDescription, SkillBase, Sequential, ParallelFf
-
-class my_skill(SkillBase):
-    def createDescription(self):
-        self.setDescription(MySkillDescription())
-
-    def expand(self, skill):
-        skill.setProcessor(Sequential())
-        skill(
-            self.skill(ParallelFf())(
-                self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True}),
-                self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True}),
-            )
-            self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True}),
-        )
+skill(
+    self.skill(child1type, child1label),
+    self.skill(child2type, child2label),
+    ...,
+    self.skill(childNtype, childNlabel)
+)
 ```
+
+`self.skill(type, label="", remap={}, specify={})` is a placeholder for a skill which is replaced at run-time with an available implementation. For more details about this, go to the [[skill creation tutorial | Tutorial: Create a skill]]. 
