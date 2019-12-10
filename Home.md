@@ -12,6 +12,8 @@ Tutorials
 * [[Tutorial: User interface]]
 
 ### What is SkiROS?
+[[/imgs/skiros2_architecture.png | height=400px | align="center" ]]
+
 The *Skill-based platform for [ROS](http://wiki.ros.org/) V2 (SkiROS2)* is a software designed to support programming of complex coordination schemes on robots equipped with several sensing and actuation functionalities. 
 
 As such, SkiROS allows the end-user to specifying the task to perform in a compact way, while the platform infers the majority of parameters and acts as a coordinator node re-configuring the existing nodes in the ROS network and scheduling the execution of available functionalities in order to achieve the specified goal. 
