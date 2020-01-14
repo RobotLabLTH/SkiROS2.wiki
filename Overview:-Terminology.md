@@ -30,9 +30,8 @@ We differentiate between required and optional parameters.
 Note that parameters are propagated to the consecutive skills and can be accessed by their name.
 Changes made to parameters are always persistent during the execution of a task.
 
-Conditions come in two flavors: On the one hand, there are precondition that are used to evaluate if a primitive/skill should/can be executed. If any precondition is not met, the primitive/skill returns a failure. The failure status can be used in conjunction with _Processors_ to model more complex behavior.
-On the other hand, there are post conditions that specify the target state after primitive/skill execution.
-Both pre- and post-conditions are used to plan tasks.
+Conditions come in three flavors: pre-conditions are used to evaluate if a skill should/can start execution. If any precondition is not met, the skill remains in Idle state. hold-conditions are checked at every iteration/tick and if one fails, the skill is preempted. Finally, post-conditions specify the target state after primitive/skill execution.
+Pre-, hold- and post-conditions are used to plan tasks.
 
 ### Primitive skill
 Primitive skills are atomic procedures in SkiROS.
