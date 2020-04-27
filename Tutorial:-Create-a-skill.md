@@ -193,7 +193,7 @@ class test_skill(SkillBase):
 
 In this example, the skill is composed of a timer running in parallel with 2 test primitives, executed in sequence. ParallelFs (first success) stop with success as soon as 1 skill returns success, so in this case if the sequence of test primitives is still running after 10 seconds, the test_skill still stop successfully, assuming that the timer returns Success when it reaches the Timeout.
 
-# Part 4: Skill integration
+# Part 4: Deployment
 
 Have a look how to configure and launch SkiROS with your skills [[here | Tutorial: launch system]].
 
