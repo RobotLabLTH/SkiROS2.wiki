@@ -10,7 +10,7 @@ Skills contain an instance of the world model interface that can be accessed usi
 
 ## Element parameter
 
-An Element can be included as skill parameter. Lets take as example the _follow_pose_ tutorial in _skiros2_lib_test_:
+An Element can be included as skill parameter. Lets take as example the _follow_pose_example_ tutorial in _skiros2_examples_:
 
 ```python
 class PoseHandler(SkillDescription):
@@ -120,7 +120,7 @@ The complex datatypes handled by the spatial reasoner are:
 * **:OrientationEuler**, Orientation in format list(x, y, z), unit: degrees
 * **:Size**, Sizein format list(x, y, z), unit: meters
 
-Other examples on usage of spatial reasoners can be found in the _follow_pose_ tutorial in _skiros2_lib_test_. For example:
+Other examples on usage of spatial reasoners can be found in the _follow_pose_ tutorial in _skiros2_examples_. For example:
 
 ```python
 class linear_mover(PrimitiveBase):
