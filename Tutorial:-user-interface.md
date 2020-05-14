@@ -1,4 +1,4 @@
-In this tutorial we will demonstrate the user interface with examples from _skiros2_examples_.
+In this tutorial we will have a closer look to the user interface using the examples from [skiros2_examples](https://github.com/rvmi/skiros2_examples).
 
 ## Running skills
 To start, launch the turtlesim_example:
@@ -6,7 +6,7 @@ To start, launch the turtlesim_example:
 ```sh
 roslaunch skiros2_examples turtlesim_example.launch
 ```
-This will bring up two windows, the SkirROS user interface and a window displaying the turtle simulation. Initially the `Task` tab will be displayed. This tab allows the user to start and stop the execution of skills. Start by spawning another turtle by clicking on the spawn_random skill and give the turtle a name such as "turtle_2". Click on the start button in the upper left corner to start the execution of the selected skill.
+This will bring up two windows, the SkiROS user interface and a window displaying the turtle simulation. Initially the `Task` tab will be displayed. This tab allows the user to start and stop the execution of skills. Start by spawning another turtle by clicking on the spawn_random skill and give the turtle a name such as "turtle_2". Click on the start button in the upper left corner to start the execution of the selected skill.
 
 [[/imgs/turtlesim_spawn.png | height=380px | align="center" ]] [[/imgs/turtle_friends.png | height=380px | align="center" ]]
 
@@ -27,6 +27,8 @@ To view additional information about a running skill, click the boxes "Skill inf
 A skill that is being executed can either be stopped or paused. Pausing halts the execution and leaves the sate of the skill unchanged. Pressing the start button after pausing will resume the execution of the skill. Stopping also halts the execution but resets the skill so that it will start over the next time the start button is pressed. We can also step through the execution of a skill by clicking the `Tick skill once` button to the right of the start button.
 
 ## Editing the world model
+
+Please, follow the [[Tutorial: Use world knowledge in a skill]] before continuing with this tutorial.
 
 Close the _turtlesim_example_ and launch the _follow_pose_example_:
 
