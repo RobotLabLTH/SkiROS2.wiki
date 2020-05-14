@@ -45,7 +45,6 @@ Stripped down, the file should look similar to this:
   <exec_depend>rospy</exec_depend>
   <exec_depend>skiros2_common</exec_depend>
   <exec_depend>skiros2_msgs</exec_depend>
-  <exec_depend>skiros2_resource</exec_depend>
   <exec_depend>skiros2_skill</exec_depend>
 </package>
 ```
