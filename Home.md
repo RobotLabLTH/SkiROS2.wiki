@@ -11,9 +11,6 @@ Tutorials
 * [[Tutorial: Use world knowledge in a skill]]
 * [[Tutorial: User interface]]
 
-Example
-* [[Example: Turtlesim control]]
-
 ### What is SkiROS?
 [[/imgs/skiros2_architecture.png | height=400px | align="center" ]]
 
