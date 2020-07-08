@@ -40,7 +40,7 @@ Typical examples include MoveArm, NavigateTo, GripperCtrl, Locate and many more.
 
 ### Compound skill
 Compound skills can be used to model more complex behaviors by combining primitives in a hierarchical behavior tree.
-Compound skills are composition of 2 or more skills, that are coordinated with the policy defined by the [[processor |Overview: Processors]].
+Compound skills are composition of 2 or more skills, that are coordinated with the policy defined by the processor.
 An example could be a simple pick skill, defined as a sequence of MoveArm and Grasp.
 
 To continue with the introduction to skills, go to [Overview: Skill model](https://github.com/RVMI/skiros2/wiki/Overview-3:-Skill-model).
