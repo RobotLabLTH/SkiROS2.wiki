@@ -1,36 +1,20 @@
-### Table of contents
-Overview
-* [[Overview: Terminology]]
-* [[Overview: Data model]]
-* [[Overview: Skill model]]
-
-Tutorials
-* [[Tutorial: Edit ontology]]
-* [[Tutorial: launch system]]
-* [[Tutorial: Create a skill]]
-* [[Tutorial: Use world knowledge in a skill]]
-* [[Tutorial: User interface]]
-
-### What is SkiROS?
-[[/imgs/skiros2_architecture.png | height=400px | align="center" ]]
-
-The *Skill-based platform for [ROS](http://wiki.ros.org/) V2 (SkiROS2)* is a software designed to support programming of complex coordination schemes on robots equipped with several sensing and actuation functionalities. 
-
-As such, SkiROS allows the end-user to specifying the task to perform in a compact way, while the platform infers the majority of parameters and acts as a coordinator node re-configuring the existing nodes in the ROS network and scheduling the execution of available functionalities in order to achieve the specified goal. 
-
-This can be related to the planning and execution layer of a classical 3-layered robot control architecture.
+# What is SkiROS?
+<img src="https://raw.githubusercontent.com/wiki/RVMI/skiros2/imgs/skiros2_architecture.png" alt="The skiros architecture"	title="skiros architecture" width="450" align="center"/>
+  
+The *Skill-based platform for [ROS](http://wiki.ros.org/) V2 (SkiROS2)*  is a platform to create complex robot behaviors by composing _skills_ - modular software blocks - into [behavior trees](https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)).
 
 Robots coordinated with SkiROS can be used in partially structured environments, where the robot has a good initial understanding of the environment, but it is also expected to find discrepancies, fail using initial plans and react accordingly.
 
-### Why SkiROS?
-SkiROS goal is to integrate together two fundamental processes necessary to coordinate complex systems operating in unstructured environments: planning and acting. 
+## Features
 
-_Task planning_ methods guarantee to find the best action to perform at any time, with a in-depth analysis of the actions' state space. This comes at the cost of an high computational time and subsequent slow reaction time. 
-On the other hand, _acting_, intended as a context and task dependent reaction to events and refinement of actions into robot commands, can be achieved with scripted procedures encoded in models such as [Hierarchical Finite State Machines](http://wiki.ros.org/smach) or [Behavior Trees](http://wiki.ros.org/decision_making), at the cost of a lower generality with respect to a planning-based system. 
+SkiROS integrates in one solution several features to support the development of intelligent robotic systems. 
 
-Within SkiROS, planning is mixed with Behavior Trees in order to not impact significantly on the system's reaction time. Task planning is invoked when (i) the acting mechanism is not able to cope with the run-time failures or (ii) when a task script cannot be specified before hand due to highly variable conditions (e.g. random orders coming from an external source). In the first case, planning ensures that the execution will be recovered from the most convenient point or that the robot will ask for human support while leaving the system in a secure state. In second case, planning can generate a complete Behavior Tree to fulfill a task. 
+* __World model__ - A semantic RDF database for users to store information about the environment, run queries and integrate algorithms to reason on the data at a semantic level.  
 
-### What else?
-Task planning and acting relies upon the constant monitoring of some relevant conditions in the environment, that allows to decide which is the most appropriate action to perform at any time. These condition variables form a base of knowledge that tends inevitably grow in complexity. In fact, the more information is stored in this knowledge base the more knowledgeable decisions can be taken. 
+* __Robot behavior designer__ - Don't write static code, but rather design a behavior for your robots that is adaptable to different situations. SkiROS is based on the Behavior Tree (BTs) model and it provides a python DSL to model BTs with few lines of code. In contrast to majority of other BT frameworks, SkiROS doesn't come with an integrated graphical IDE, but it still provides a _GUI_ to monitor the execution.
 
-SkiROS provides a set of interfaces to extend the knowledge base and run reasoning algorithms to ground symbols to the real-world.
+* __Skill system__ - The skill system helps keeping your behaviors organized, modular and reusable. Behavior trees in SkiROS are clustered into groups of one or more nodes, namely _skills_, which become the fundamental building blocks to program robot behaviors. Skills are parameterizable, and embed pre- and post-conditions to ensure their execution is valid and necessary at any point in time. You can organize skills into packages and deploy different solutions importing the necessary skills from the necessary packages as plugins. At deployment time the _skill manager_ node loads the desired skills and provides an interface to execute and monitor them. The skills can be parametrized and executed through the SkiROS _GUI_, or directly through a ROS service for integrated solutions.  
+
+* __ROS action support [(standard lib add-on)](https://github.com/RVMI/skiros2_std_lib)__ - Integrate easily ROS actions as _primitive_ skills and coordinate their execution with Behavior Trees.  
+
+* __Task planning [(standard lib add-on)](https://github.com/RVMI/skiros2_std_lib)__ - Task splanning can be used to expand some branches of the behavior tree dynamically. Formal _task planning_ methods guarantee to find the optimal skill sequence after an in-depth analysis of the state space. The SkiROS base skill set includes a task planning skill based on the fast downward PDDL planner. The planning domain and problem for the planner are generated automatically from the world model state and the resulting plan is automatically converted into an executable behavior tree.  
