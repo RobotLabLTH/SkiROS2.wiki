@@ -8,7 +8,7 @@ The eBT model links BT procedures to a set of parameters and conditions. In SkiR
 
 * Iterative tick-based execution, without blocking nodes (default rate 25hz)
 * Left-right processing using processors
-* Conditions are integrated into the nodes
+* BT conditions are integrated into the skills, instead of being stand-alone nodes
 
 # Skill model
 
