@@ -4,11 +4,11 @@ We do here a brief introduction to the most common terminology.
 ### Behavior tree
 BT is a formalism for hierarchical representation and execution of procedures. It is possible to have a good general introduction to behavior trees in the book [Behavior Trees in Robotics and AI: An Introduction](https://www.researchgate.net/publication/319463746_Behavior_Trees_in_Robotics_and_AI_An_Introduction). SkiROS implements an extension of this model, the extended behavior tree model (eBT) introduced in [this](https://www.researchgate.net/publication/321820909_Extended_behavior_trees_for_quick_definition_of_flexible_robotic_tasks) conference paper.
 
-The eBT model links BT procedures to a set of parameters, pre-conditions and post-conditions. In SkiROS we refer to these software constructs with the term _skills_. Relevant characteristic of our implementation are:
+The eBT model links BT procedures to a set of parameters and conditions. In SkiROS we refer to these software constructs with the term _skills_. Relevant characteristic of our implementation are:
 
-* Iterative tick-based execution, without blocking nodes
-* Left-right processing (by default) using processors
-* Conditions are not available, but are integrated into the nodes itsel
+* Iterative tick-based execution, without blocking nodes (default rate 25hz)
+* Left-right processing using processors
+* Conditions are integrated into the nodes
 
 # Skill model
 
