@@ -1,10 +1,10 @@
-Before following this tutorial you have gone through the [[skill model overview | Overview: Skill model]].
+Before following this tutorial you have gone through the skill model overview.
 
 This tutorial explains how to create a skill from scratch using the default ROS workspace.
 
-In the first part, we are creating a new skill package in the workspace and setting up the required files.  
-In the second part, we develop a simple skill.  
-The last part is concerned with integrating the developed skill into the system or testing it stand-alone.  
+In the first part, we are creating a new skill package in the workspace and setting up the required files.
+In the second part, we develop a simple skill.
+The last part is concerned with integrating the developed skill into the system or testing it stand-alone.
 
 # Part 1: Package configuration
 
@@ -160,7 +160,7 @@ class test_skill(SkillBase):
         )
 ```
 
-`skill.setProcessor` set the processor used to tick the children. Find all available processor [[here | Overview: Processors]].
+`skill.setProcessor` set the processor used to tick the children.
 
 `self.skill(type, label="", remap={}, specify={})` is a placeholder for a skill which is replaced at run-time with an available implementation. The parameters are in particular:
 
@@ -194,5 +194,5 @@ In this example, the skill is composed of a timer running in parallel with 2 tes
 
 # Part 4: Deployment
 
-Have a look how to configure and launch SkiROS with your skills [[here | Tutorial: launch system]].
+Have a look how to configure and launch SkiROS with your skills [here](https://github.com/RVMI/skiros2/wiki/Tutorial-2:-Launch-system).
 

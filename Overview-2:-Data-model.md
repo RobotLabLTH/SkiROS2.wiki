@@ -6,14 +6,14 @@ The ontology can be easily modified and extended to the user's need, e.g. to def
 For a better introduction to ontologies we suggest to follow the tutorials in [link](
 https://protegewiki.stanford.edu/wiki/Main_Page).
 
-The ontologies can be layered, so that the base ones define very abstract and general concepts, meanwhile the top ones define very precise concepts, related to a specific domain. 
+The ontologies can be layered, so that the base ones define very abstract and general concepts, meanwhile the top ones define very precise concepts, related to a specific domain.
 
 The SkiROS ontology is based on the Standard IEEE Std 1872™-2015 [link](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=7084073).
 The Standard IEEE Std 1872™-2015 is a core ontology that specifies the main, most general concepts, relations, and axioms of robotics and automation (R&A). It is intended as a reference for knowledge representation and reasoning in robots, as well as a formal reference vocabulary for communicating knowledge about R&A between robots and humans. This standard is composed of a core ontology about R&A, called CORA, together with other ontologies that give support to CORA.
 
 The SkiROS ontology extends the IEEE standard with a data model for the pick and place domain.
 
-To see how to visualize and modify an ontology or create a new one, follow the [[Tutorial: Edit Ontology]]. 
+To see how to visualize and modify an ontology or create a new one, follow the [Tutorial: Edit Ontology](https://github.com/RVMI/skiros2/wiki/Tutorial-1:-Edit-ontology).
 
 ## World model
 
@@ -30,7 +30,7 @@ for e in scene:
     print e.printState()
 ```
 
-Note: skills already come with an instantiated interface, see [[Tutorial: Use world knowledge in a skill]] for how to communicate with the world model in a skill.
+Note: skills already come with an instantiated interface, see [Tutorial: Use world knowledge in a skill](https://github.com/RVMI/skiros2/wiki/Tutorial-4:-Use-world-knowledge-in-a-skill) for how to communicate with the world model in a skill.
 
 ## Elements
 

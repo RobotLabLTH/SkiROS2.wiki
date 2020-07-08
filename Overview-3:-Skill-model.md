@@ -1,5 +1,5 @@
 ### Skills
-Skills, either [[primitives | Overview: Skill model#primitive skill]] or [[compound skills | Overview: Skill model#compound skill]], are parametric procedures that modify the [[world model | Overview: Data model#world model]]  (world state), bringing it from an initial state to a final state according to their pre- and post-conditions.
+Skills, either primitives or compound skills, are parametric procedures that modify the world model  (world state), bringing it from an initial state to a final state according to their pre- and post-conditions.
 
 ```python
 from skiros2_skill.core.skill import SkillDescription
@@ -27,7 +27,7 @@ class my_skill(SkillBase):
     def createDescription(self):
         """Set skill type"""
         self.setDescription(MySkillDescription())
-        
+
     def expand(self, skill):
         """Define compound skill tree"""
         pass
@@ -37,14 +37,14 @@ class my_skill(SkillBase):
 ### Skill description
 
 The skill description defines the action performed by a skill on a semantic level.
-The description defines: 
+The description defines:
 * **parameters**, defining input and output for the skills and also used to apply conditions
 * **pre-conditions**, conditions that must be valid when the skill starts execution
 * **hold-conditions**, conditions that must be valid while the skill executes
 * **post-conditions**, conditions that must be valid when the skill ends execution
 
 Each skill must specify a description from which inherit these conditions and parameters.
-The explicit skill description allows us to dynamically swap primitives or skills that change the world state in the same way without caring about the implementation details. 
+The explicit skill description allows us to dynamically swap primitives or skills that change the world state in the same way without caring about the implementation details.
 
 Skill descriptions have to be derived from the abstract ```SkillDescription``` class.
 
@@ -81,14 +81,14 @@ Changes made to parameters are always persistent during the execution of a task.
 
 Parameters come in two flavors:
 * **Required parameters** (`ParamTypes.Required`) are parameters that are required to execute the skill.
-The parameter value can either be a data type such as `string`, `int`, `float`, `bool`, `list`, `dict`, a specific value, or a [[world model element | Overview: Data model#elements]] `Element(`[[concept | Overview: Data model#ontology]]`)`.
+The parameter value can either be a data type such as `string`, `int`, `float`, `bool`, `list`, `dict`, a specific value, or a world model element `Element(`concept`)`.
 If a specific value is used (for data types only), it overwrites any existing parameter with the same name and therefore becomes a static parameter during the execution of the task.
 This can e.g. be used to implement two skills based on the same primitive with different configurations such as a open and close skill for a gripper based on the same gripper primitive.
 In other cases, the parameter has to be specified through the GUI or by a previously executed primitive/skill that defines the parameter.
 If the parameter is not present, the skill execution will result in an error.
 * **Optional parameters** (`ParamTypes.Optional`) do not have to be specified during execution time.
 These parameters are used as optional input parameters (not required for execution) and/or output parameters (changed or created during primitive/skill execution).
-Similar to the configuration parameters, the parameter value can either be a data type such as `string`, `int`, `float`, `bool`, `list`, `dict`, a specific value, or a [[world model element | Overview: Data model#elements]] `Element(`[[concept | Overview: Data model#ontology]]`)`.
+Similar to the configuration parameters, the parameter value can either be a data type such as `string`, `int`, `float`, `bool`, `list`, `dict`, a specific value, or a world model element `Element(`concept`)`.
 However, if a specific value is used, it is handled as a default value for the parameter.
 It is only set if the parameter is not present in the system yet.
 In other cases, either existing parameter values are used (optional input), specified through the GUI or a previously executed skill, or the value has to be specified in the skill (output) by simply changing properties of the world model element.
@@ -112,11 +112,11 @@ self.params["<paramName>"].value = new_value
 
 ### Skill conditions
 A condition can be used as:
-* **pre condition**, to evaluate if a skill should/can be executed. If any precondition is not met, the skill returns a failure. The failure status can be used in conjunction with [[Processors | Overview: Processors]] to model more complex behavior.
+* **pre condition**, to evaluate if a skill should/can be executed. If any precondition is not met, the skill returns a failure. The failure status can be used in conjunction with [Processors](https://github.com/RVMI/skiros2/wiki/Overview-4:-Processors) to model more complex behavior.
 * **hold condition**, to verify if a running skill can continue to be executed. They are similar to pre-conditions, but they are checked at every tick, rather than only on start.
 * **post condition**, to specify the target state after primitive/skill execution. They are ignored during execution.
 
-All conditions are used to plan tasks. 
+All conditions are used to plan tasks.
 
 Condition are defined in the module `skiros2_common.core.conditions`.
 Here, usually only 4 conditions are required to define skill descriptions:
@@ -191,7 +191,7 @@ class my_primitive(PrimitiveBase):
     def onPreempt(self):
         """ Called when skill is requested to stop. """
         pass
-    
+
     def onStart(self):
         """Called just before 1st execute"""
         return True
@@ -234,18 +234,18 @@ class MySkill(SkillDescription):
 class my_skill(SkillBase):
     def createDescription(self):
         self.setDescription(MySkillDescription())
-        
+
     def expand(self, skill):
         skill.setProcessor(SerialStar())
         skill(
             self.skill("MyPrimitive", "my_primitive", specify={"Boolean": True}),
         )
 ```
-The `createDescription` has the same functionality has seen for primitive skills, while all the other functions are replaced by the `expand`. 
+The `createDescription` has the same functionality has seen for primitive skills, while all the other functions are replaced by the `expand`.
 
-In the expand function the user can specify how the compound skill decomposed into a behavior tree. 
+In the expand function the user can specify how the compound skill decomposed into a behavior tree.
 
-By default, the tree uses the Serial processor, traversing and executing sequentially from left to right. The `setProcessor` changes the default processor, in this case with the SerialStar. Find [[here | Overview: Processors]] a complete description of processors and their behavior.  
+By default, the tree uses the Serial processor, traversing and executing sequentially from left to right. The `setProcessor` changes the default processor, in this case with the SerialStar. Find [here](https://github.com/RVMI/skiros2/wiki/Overview-4:-Processors) a complete description of processors and their behavior.
 
 The skill () operator allows to set the skill children. To add several children at once it is possible to use the syntax:
 
@@ -258,4 +258,4 @@ skill(
 )
 ```
 
-`self.skill(type, label="", remap={}, specify={})` is a placeholder for a skill which is replaced at run-time with an available implementation. For more details about this, go to the [[skill creation tutorial | Tutorial: Create a skill]]. 
+`self.skill(type, label="", remap={}, specify={})` is a placeholder for a skill which is replaced at run-time with an available implementation. For more details about this, go to the skill creation tutorial.

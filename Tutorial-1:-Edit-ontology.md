@@ -1,7 +1,7 @@
 In this tutorial we will introduce how to visualize and edit ontologies to define a data model for the robot. For a brief introduction to ontologies and the SkiROS ontology model, please refer to [Overview: Data model](https://github.com/ScalABLE40/skiros2/wiki/Overview:-Data-model).
 
 ## Install protege
-To visualize and edit ontologies, we suggest to use the GUI [Protege_5.0](https://protege.stanford.edu/). Protege doesn't need to be installed: after the download, you just have to run the `run.sh` script. We suggest to add the following alias in you ~/.bashrc file: 
+To visualize and edit ontologies, we suggest to use the GUI [Protege_5.0](https://protege.stanford.edu/). Protege doesn't need to be installed: after the download, you just have to run the `run.sh` script. We suggest to add the following alias in you ~/.bashrc file:
 
 `alias protege="~/path/to/protege/folder/run.sh"`
 
@@ -14,7 +14,7 @@ The ontologies are encoded in one or more `.owl` files., defining which data, co
 
 ## Load ontology in world model
 To load new ontologies in the world model, user needs to specify a folder with the parameter `workspace_dir` in the world model launch file. (see `skiros2/launch/world_model_server.launch`):
-```  
+```
 <node launch-prefix="$(arg prefix)" name="wm" pkg="skiros2_world_model" type="world_model_server_node" respawn="true">
     <param name="workspace_dir" value="$(find my_package)/owl" />
 </node>
@@ -29,7 +29,8 @@ To create a new robot definition follow these steps:
 * In the pop-up window, click on add individual button, insert a unique name, press ok and close the pop-up window
 * Click on the robot name
 
-[[/imgs/add_robot.png]]
+<img src="https://raw.githubusercontent.com/wiki/RVMI/skiros2/imgs/add_robot.png" alt="Add a new robot instance"  title="" width="450" align="center"/>
+
 *Fig. 1 Add a new robot instance*
 
 Now we created a new robot, but without any hardware. In order to add an arm, a gripper and a camera to our robot we can do the following:
@@ -43,7 +44,7 @@ Now we created a new robot, but without any hardware. In order to add an arm, a 
 * Click on object property assertions and use the relation `hasA` and then your HW id
 * Do the same for all the HW you want to include. NOTE: you can do this hierarchically, so that the gripper is attached to the arm: just select the arm individual and add an assertion with the gripper
 
-[[/imgs/add_hw.png]]
+<img src="https://raw.githubusercontent.com/wiki/RVMI/skiros2/imgs/add_hw.png" alt="Connect new hardware"  title="" width="450" align="center"/>
 *Fig. 2 Connect new hardware*
 
 Finally, we can modify the properties of your HW to meet your demands by adding a data property assertion. If you want to create a new property type, just navigate to the `data properties` tab and add a new one. Then you will be able to use that for your data property assertion.

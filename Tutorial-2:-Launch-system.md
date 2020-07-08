@@ -2,13 +2,13 @@ In this tutorial we describe the parameters necessary to launch the main SkiROS 
 
 ## Complete SkiROS system
 
-[[/imgs/skiros2_architecture.png | height=400px | align="center" ]]
+<img src="https://raw.githubusercontent.com/wiki/RVMI/skiros2/imgs/skiros2_architecture.png" alt="The skiros architecture"  title="skiros architecture" width="450" align="center"/>
 
 The complete SkiROS system can be launched with the following:
 
 ```roslaunch skiros2 skiros.launch```
 
-The launch file starts 4 main nodes: world model, skill manager, task manager, and GUI. 
+The launch file starts 4 main nodes: world model, skill manager, task manager, and GUI.
 
 By default, the skill manager doesn't load any skill. See below how to load skills on the skill manager.
 
@@ -16,7 +16,7 @@ By default, the skill manager doesn't load any skill. See below how to load skil
 
 This node stores the ontology and the world model runtime instance.
 
-```  
+```
 <node launch-prefix="$(arg prefix)" name="wm" pkg="skiros2_world_model" type="world_model_server_node" respawn="true">
     <param name="workspace_dir" value="$(find my_package)/owl" />
     <arg name="init_scene" value="my_scene.turtle"/>
@@ -26,10 +26,10 @@ This node stores the ontology and the world model runtime instance.
 </node>
 ```
 The parameters are the following:
-* **workspace_dir**, defines the workspace folder. All the ontology files (.owl) in the folder will be loaded in the world model (see [[Tutorial: Edit ontology]] for more info). The workspace is also use as folder to load and save the run-time scene.
+* **workspace_dir**, defines the workspace folder. All the ontology files (.owl) in the folder will be loaded in the world model (see [Tutorial: Edit ontology](https://github.com/RVMI/skiros2/wiki/Tutorial-1:-Edit-ontology) for more info). The workspace is also use as folder to load and save the run-time scene.
 * **init_scene**, a scene to load at boot. The file must be in the directory specified in workspace_dir
 * **verbose**, if true more debug message will be printed
-* **reasoners_pkgs**, id of ROS packages containing reasoners for the world model. 
+* **reasoners_pkgs**, id of ROS packages containing reasoners for the world model.
 * **debug**, if true launches the node in the python debugger
 
 ## Skill manager
@@ -52,15 +52,15 @@ Where the parameters are:
 * **verbose**, if true more debug message will be printed
 * **debug**, if true launches the node in the python debugger
 * **libraries_list**, names of packages defining skills or primitives
-* **primitive_list**, names of primitive skills to load. 
+* **primitive_list**, names of primitive skills to load.
 * **skill_list**, names of compound skills to load
-* **robot_ontology_prefix**, the name of the ontology defining the robot model (see [[Tutorial: Edit ontology]] for more info)
+* **robot_ontology_prefix**, the name of the ontology defining the robot model (see [Tutorial: Edit ontology](https://github.com/RVMI/skiros2/wiki/Tutorial-1:-Edit-ontology) for more info)
 * **robot_name**, the robot model to load in the world model
 * **deploy**, if false, run the node in a stand-alone xterm
 
 ## Task manager
 
-This node offers an action server to request a task planning. It automatically uses the world model instance as starting state and the available skills to setup the planning domain. 
+This node offers an action server to request a task planning. It automatically uses the world model instance as starting state and the available skills to setup the planning domain.
 
 ```
   <node launch-prefix="$(arg prefix)" name="tm" pkg="skiros2_task" type="task_manager_node" respawn="true">
