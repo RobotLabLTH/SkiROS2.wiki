@@ -2,7 +2,7 @@ In this tutorial we describe the parameters necessary to launch the main SkiROS 
 
 ## Complete SkiROS system
 
-<img src="https://raw.githubusercontent.com/wiki/RVMI/skiros2/imgs/skiros2_architecture.png" alt="The skiros architecture"  title="skiros architecture" width="450" align="center"/>
+<img src="./imgs/SkiROS2-Architecture.svg" alt="The SkiROS2 architecture"	title="skiros architecture" width="800" align="center"/>
 
 The complete SkiROS system can be launched with the following:
 

@@ -1,7 +1,7 @@
 ### Skills
 Skills, either primitives or compound skills, are parametric procedures that modify the world model  (world state), bringing it from an initial state to a final state according to their pre- and post-conditions.
 
-<img src="./imgs/skill.svg" alt="The SkiROS2 skill model"	title="SkiROS2 skill model" width="550" align="center"/>
+<img src="./imgs/skill.svg" alt="The SkiROS2 skill model"	title="SkiROS2 skill model" width="750" align="center"/>
 
 <br>
 In code, a skill in SkiROS2 looks like this:
