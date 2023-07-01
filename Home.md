@@ -1,7 +1,7 @@
 # What is SkiROS?
-<img src="https://raw.githubusercontent.com/wiki/RVMI/skiros2/imgs/skiros2_architecture.png" alt="The skiros architecture"	title="skiros architecture" width="450" align="center"/>
+<img src="./imgs/SkiROS2-Architecture.svg" alt="The SkiROS2 architecture"	title="skiros architecture" width="550" align="center"/>
   
-The *Skill-based platform for [ROS](http://wiki.ros.org/) V2 (SkiROS2)*  is a platform to create complex robot behaviors by composing _skills_ - modular software blocks - into [behavior trees](https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)).
+The *Skill-based platform for [ROS](http://wiki.ros.org/) (SkiROS2)*  is a platform to create complex robot behaviors by composing _skills_ - modular software blocks - into [behavior trees](https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)).
 
 Robots coordinated with SkiROS can be used in partially structured environments, where the robot has a good initial understanding of the environment, but it is also expected to find discrepancies, fail using initial plans and react accordingly.
 

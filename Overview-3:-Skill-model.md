@@ -1,6 +1,11 @@
 ### Skills
 Skills, either primitives or compound skills, are parametric procedures that modify the world model  (world state), bringing it from an initial state to a final state according to their pre- and post-conditions.
 
+<img src="./imgs/skill.svg" alt="The SkiROS2 skill model"	title="SkiROS2 skill model" width="550" align="center"/>
+
+<br>
+In code, a skill in SkiROS2 looks like this:
+
 ```python
 from skiros2_skill.core.skill import SkillDescription
 from skiros2_common.core.primitive import PrimitiveBase
@@ -133,15 +138,15 @@ from skiros2_common.core.world_element import Element
 
 class Locate(SkillDescription):
     def createDescription(self):
-        #=======Params=========
+        # ======= Params =========
         self.addParam("Camera",    Element("skiros:Camera"),   ParamTypes.Required)
         self.addParam("Container", Element("skiros:Location"), ParamTypes.Required)
         self.addParam("Object",    Element("skiros:Product"),  ParamTypes.Optional)
-        #=======PreConditions=========
+        # ======= PreConditions =========
         self.addPreCondition(ConditionRelation("RobotAt", "skiros:at", "Robot", "Container", True))
         self.addPreCondition(ConditionAbstractRelation("ContainerForObject", "skiros:partReference", "Container", "Object", True));
         self.addPreCondition(ConditionProperty("NotEmpty", "skiros:ContainerState", "Container", "=", "Empty", False))
-        #=======PostConditions=========
+        # ======= PostConditions =========
         self.addPostCondition(ConditionRelation("InContainer", "skiros:contain", "Container", "Object", True));
         self.addPostCondition(ConditionHasProperty("HasPosition", "skiros:Position", "Object", True))
 ```
