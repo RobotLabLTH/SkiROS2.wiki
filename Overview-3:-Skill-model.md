@@ -119,7 +119,7 @@ self.params["<paramName>"].value = new_value
 A condition can be used as:
 * **pre condition**, to evaluate if a skill should/can be executed. If any precondition is not met, the skill returns a failure. The failure status can be used in conjunction with [Processors](https://github.com/RVMI/skiros2/wiki/Overview-4:-Processors) to model more complex behavior.
 * **hold condition**, to verify if a running skill can continue to be executed. They are similar to pre-conditions, but they are checked at every tick, rather than only on start.
-* **post condition**, to specify the target state after primitive/skill execution. They are ignored during execution.
+* **post condition**, to specify the target state after primitive/skill execution. They are checked after the execution of a skill.
 
 All conditions are used to plan tasks.
 
