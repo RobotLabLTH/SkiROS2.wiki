@@ -79,7 +79,7 @@ class MySkillDescription(SkillDescription):
         self.addParam("OptionalObject", Element("skiros:TransformationPose"), ParamTypes.Optional)
 ```
 
-This code defines a new skill description without any pre- and post-condition (a similar example is contained in [skiros2_template_lib](https://github.com/ScalABLE40/skiros2_template_lib)).
+This code defines a new skill description without any pre- and post-condition (a similar example is contained in [skiros2_template_lib](https://github.com/RVMI/skiros2_template_lib)).
 A skill without pre- and post-conditions can be executed, but will not be considered for planning.
 Note that parameters are propagated to the consecutive skills and can be accessed by their name.
 Changes made to parameters are always persistent during the execution of a task.
